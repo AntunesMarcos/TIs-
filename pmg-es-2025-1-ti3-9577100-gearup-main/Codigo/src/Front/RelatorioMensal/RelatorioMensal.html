@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GearUp - Relatório Mensal</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+  <link rel="stylesheet" href="RelatorioMensal.css" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+  <div class="container">
+    <header class="header">
+      <a class="title" href="../homePage/homepage.html"><h1>GearUp</h1></a>
+      <button class="menu-button">
+        <i class="fas fa-bars"></i>
+      </button>
+    </header>
+
+    <div class="service-status">
+      <h2>Relatório de Agendamentos por Mês</h2>
+
+      <div class="form-group">
+        <label class="form-label" for="mes-select">Digite o Mês (MM/AAAA):</label>
+        <input type="text" id="mes-select" class="form-control" placeholder="Ex: 05/2025">
+      </div>
+
+      <button id="btn-gerar" class="btn btn-primary">Gerar Relatório do Mês</button>
+
+      <div style="margin-top: 2rem;">
+        <canvas id="relatorio-chart"></canvas>
+      </div>
+    </div>
+  </div>
+
+  <script src="RelatorioMensal.js"></script>
+</body>
+</html>

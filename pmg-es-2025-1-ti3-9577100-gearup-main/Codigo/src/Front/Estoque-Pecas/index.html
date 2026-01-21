@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GearUp - Administração de Peças</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="container">
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-header">
+        <div class="sidebar-logo">
+          <i class="fas fa-cogs"></i>
+          <span>GearUp</span>
+        </div>
+      </div>
+      <nav class="sidebar-nav">
+        <a href="../acompanhamentoFuncionario/acompanhamento-funcionario.html" class="sidebar-nav-item" id="nav-agendamentos">
+          <i class="fas fa-calendar-alt"></i>
+          <span>Agendamentos</span>
+        </a>
+        <a href="#" class="sidebar-nav-item active" id="nav-pecas">
+          <i class="fas fa-cog"></i>
+          <span>Peças</span>
+        </a>
+        <a href="../RelatorioMensal/RelatorioMensal.html" class="sidebar-nav-item" id="nav-relatorios">
+          <i class="fas fa-chart-bar"></i>
+          <span>Relatórios</span>
+        </a>
+      </nav>
+      <div class="sidebar-footer">
+  
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+      <button class="mobile-menu-toggle" id="mobile-menu-toggle">
+        <i class="fas fa-bars"></i>
+      </button>
+      <div class="page-header">
+        <h1 class="page-title">Gerenciamento de Peças</h1>
+        <div class="header-actions">
+          <button class="btn btn-primary" id="add-part-button">
+            <i class="fas fa-plus"></i>
+            <span>Nova Peça</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Estatísticas -->
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-title">Total de Peças</div>
+          <div class="stat-value">1.248</div>
+          <div class="stat-change positive">
+            <i class="fas fa-arrow-up"></i>
+            <span>12% desde o mês passado</span>
+          </div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-title">Valor do Estoque</div>
+          <div class="stat-value">R$ 87.450</div>
+          <div class="stat-change positive">
+            <i class="fas fa-arrow-up"></i>
+            <span>8% desde o mês passado</span>
+          </div>
+        </div>
+        <div class="stat-card" id="low-stock-card">
+          <div class="stat-title">Peças com Estoque Baixo</div>
+          <div class="stat-value">24</div>
+          <div class="stat-change negative">
+            <i class="fas fa-arrow-up"></i>
+            <span>5% desde o mês passado</span>
+          </div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-title">Peças Mais Vendidas</div>
+          <div class="stat-value">Filtros de Óleo</div>
+          <div class="stat-change">
+            <span>32 unidades este mês</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Filtros avançados (inicialmente ocultos) -->
+      <div class="filter-panel" id="filter-panel">
+        <div class="filter-panel-header">
+          <h3 class="filter-panel-title">Filtros Avançados</h3>
+          <button class="btn btn-sm btn-outline" id="close-filters">
+            <i class="fas fa-times"></i>
+          </button>
+        </div>
+        <form class="filter-form">
+          <div class="form-group">
+            <label class="form-label" for="filter-category">Categoria</label>
+            <select class="form-select" id="filter-category">
+              <option value="">Todas as categorias</option>
+              <option value="filtros">Filtros</option>
+              <option value="freios">Freios</option>
+              <option value="lubrificantes">Lubrificantes</option>
+              <option value="eletrica">Elétrica</option>
+              <option value="motor">Motor</option>
+              <option value="ignicao">Ignição</option>
+              <option value="suspensao">Suspensão</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="filter-status">Status</label>
+            <select class="form-select" id="filter-status">
+              <option value="">Todos os status</option>
+              <option value="em-estoque">Em estoque</option>
+              <option value="estoque-baixo">Estoque baixo</option>
+              <option value="sem-estoque">Sem estoque</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="filter-supplier">Fornecedor</label>
+            <select class="form-select" id="filter-supplier">
+              <option value="">Todos os fornecedores</option>
+              <option value="1">Auto Peças Brasil</option>
+              <option value="2">Distribuidora Nacional</option>
+              <option value="3">Peças & Cia</option>
+              <option value="4">Importadora AutoTech</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="filter-price-min">Preço Mínimo</label>
+            <input type="number" class="form-control" id="filter-price-min" placeholder="R$ 0,00" min="0" step="0.01">
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="filter-price-max">Preço Máximo</label>
+            <input type="number" class="form-control" id="filter-price-max" placeholder="R$ 0,00" min="0" step="0.01">
+          </div>
+        </form>
+        <div style="display: flex; justify-content: flex-end; gap: 0.5rem; margin-top: 1rem;">
+          <button class="btn btn-outline" id="reset-filters">Limpar Filtros</button>
+          <button class="btn btn-primary" id="apply-filters">Aplicar Filtros</button>
+        </div>
+      </div>
+
+      <!-- Filtros e pesquisa -->
+      <div class="filters">
+        <div class="search-box">
+          <i class="fas fa-search search-icon"></i>
+          <input type="text" class="search-input" id="search-input" placeholder="Buscar peças por nome, código ou categoria...">
+        </div>
+        <div class="filter-actions">
+          <button class="btn btn-outline btn-sm" id="show-filters">
+            <i class="fas fa-filter"></i>
+            <span>Filtros</span>
+          </button>
+          <button class="btn btn-outline btn-sm" id="export-button">
+            <i class="fas fa-download"></i>
+            <span>Exportar</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Tabela de peças -->
+      <div class="table-container">
+        <table class="table" id="parts-table">
+          <thead>
+            <tr>
+              <th data-sort="code">Código <i class="fas fa-sort"></i></th>
+              <th data-sort="name">Nome da Peça <i class="fas fa-sort"></i></th>
+              <th data-sort="category">Categoria <i class="fas fa-sort"></i></th>
+              <th data-sort="stock">Estoque <i class="fas fa-sort"></i></th>
+              <th data-sort="cost">Preço de Custo <i class="fas fa-sort"></i></th>
+              <th data-sort="price">Preço de Venda <i class="fas fa-sort"></i></th>
+              <th data-sort="status">Status <i class="fas fa-sort"></i></th>
+              <th>Ações</th>
+            </tr>
+          </thead>
+          <tbody id="parts-table-body">
+            <!-- Dados serão carregados via JavaScript -->
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Paginação -->
+      <div class="pagination">
+        <div class="pagination-info" id="pagination-info">
+          Mostrando 1-7 de 248 itens
+        </div>
+        <div class="pagination-controls" id="pagination-controls">
+          <button class="pagination-button" id="prev-page" disabled>
+            <i class="fas fa-chevron-left"></i>
+          </button>
+          <button class="pagination-button active">1</button>
+          <button class="pagination-button">2</button>
+          <button class="pagination-button">3</button>
+          <button class="pagination-button">...</button>
+          <button class="pagination-button">35</button>
+          <button class="pagination-button" id="next-page">
+            <i class="fas fa-chevron-right"></i>
+          </button>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- Toast Container -->
+  <div class="toast-container" id="toast-container">
+    <!-- Toasts serão adicionados dinamicamente -->
+  </div>
+
+  <!-- Modal de Adicionar/Editar Peça -->
+  <div class="modal-overlay" id="part-modal">
+    <div class="modal">
+      <div class="modal-header">
+        <h2 class="modal-title" id="part-modal-title">Adicionar Nova Peça</h2>
+        <button class="modal-close" id="close-modal">
+          <i class="fas fa-times"></i>
+        </button>
+      </div>
+      <div class="modal-body">
+        <form id="part-form">
+          <div class="form-row">
+            <div class="form-col">
+              <div class="form-group">
+                <label class="form-label" for="part-code">Código da Peça</label>
+                <input type="text" class="form-control" id="part-code" placeholder="Ex: FO-1234" required>
+              </div>
+            </div>
+            <div class="form-col">
+              <div class="form-group">
+                <label class="form-label" for="part-category">Categoria</label>
+                <select class="form-select" id="part-category" required>
+                  <option value="">Selecione uma categoria</option>
+                  <option value="filtros">Filtros</option>
+                  <option value="freios">Freios</option>
+                  <option value="lubrificantes">Lubrificantes</option>
+                  <option value="eletrica">Elétrica</option>
+                  <option value="motor">Motor</option>
+                  <option value="ignicao">Ignição</option>
+                  <option value="suspensao">Suspensão</option>
+                  <option value="outros">Outros</option>
+                </select>
+              </div>
+            </div>
+          </div>
+          
+          <div class="form-group">
+            <label class="form-label" for="part-name">Nome da Peça</label>
+            <input type="text" class="form-control" id="part-name" placeholder="Ex: Filtro de Óleo Premium" required>
+          </div>
+          
+          <div class="form-group">
+            <label class="form-label" for="part-description">Descrição</label>
+            <textarea class="form-control" id="part-description" rows="3" placeholder="Descrição detalhada da peça..."></textarea>
+          </div>
+          
+          <div class="form-row">
+            <div class="form-col">
+              <div class="form-group">
+                <label class="form-label" for="part-cost">Preço de Custo (R$)</label>
+                <input type="number" class="form-control" id="part-cost" placeholder="0,00" step="0.01" min="0" required>
+              </div>
+            </div>
+            <div class="form-col">
+              <div class="form-group">
+                <label class="form-label" for="part-price">Preço de Venda (R$)</label>
+                <input type="number" class="form-control" id="part-price" placeholder="0,00" step="0.01" min="0" required>
+              </div>
+            </div>
+          </div>
+          
+          <div class="form-row">
+            <div class="form-col">
+              <div class="form-group">
+                <label class="form-label" for="part-stock">Quantidade em Estoque</label>
+                <input type="number" class="form-control" id="part-stock" placeholder="0" min="0" required>
+              </div>
+            </div>
+            <div class="form-col">
+              <div class="form-group">
+                <label class="form-label" for="part-min-stock">Estoque Mínimo</label>
+                <input type="number" class="form-control" id="part-min-stock" placeholder="0" min="0" required>
+                <div class="form-hint">Alerta será gerado quando o estoque estiver abaixo deste valor</div>
+              </div>
+            </div>
+          </div>
+          
+          <div class="form-group">
+            <label class="form-label" for="part-location">Localização no Estoque</label>
+            <input type="text" class="form-control" id="part-location" placeholder="Ex: Prateleira A3, Gaveta 5">
+          </div>
+          
+          <div class="form-group">
+            <label class="form-label" for="part-supplier">Fornecedor</label>
+            <select class="form-select" id="part-supplier">
+              <option value="">Selecione um fornecedor</option>
+              <option value="1">Auto Peças Brasil</option>
+              <option value="2">Distribuidora Nacional</option>
+              <option value="3">Peças & Cia</option>
+              <option value="4">Importadora AutoTech</option>
+            </select>
+          </div>
+          
+          <div class="form-group">
+            <label class="form-label">Compatibilidade</label>
+            <div class="form-hint" style="margin-bottom: 0.5rem;">Selecione os modelos de veículos compatíveis com esta peça</div>
+            <div style="display: flex; flex-wrap: wrap; gap: 0.5rem;">
+              <div style="display: flex; align-items: center; gap: 0.25rem;">
+                <input type="checkbox" id="compat-1">
+                <label for="compat-1">Toyota Corolla</label>
+              </div>
+              <div style="display: flex; align-items: center; gap: 0.25rem;">
+                <input type="checkbox" id="compat-2">
+                <label for="compat-2">Honda Civic</label>
+              </div>
+              <div style="display: flex; align-items: center; gap: 0.25rem;">
+                <input type="checkbox" id="compat-3">
+                <label for="compat-3">Volkswagen Gol</label>
+              </div>
+              <div style="display: flex; align-items: center; gap: 0.25rem;">
+                <input type="checkbox" id="compat-4">
+                <label for="compat-4">Fiat Uno</label>
+              </div>
+              <div style="display: flex; align-items: center; gap: 0.25rem;">
+                <input type="checkbox" id="compat-5">
+                <label for="compat-5">Chevrolet Onix</label>
+              </div>
+              <div style="display: flex; align-items: center; gap: 0.25rem;">
+                <input type="checkbox" id="compat-6">
+                <label for="compat-6">+ Adicionar modelo</label>
+              </div>
+            </div>
+          </div>
+        </form>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-outline" id="cancel-button">Cancelar</button>
+        <button class="btn btn-primary" id="save-button">Salvar</button>
+      </div>
+    </div>
+  </div>
+  <script src="script.js"></script>
+</body>
+</html>

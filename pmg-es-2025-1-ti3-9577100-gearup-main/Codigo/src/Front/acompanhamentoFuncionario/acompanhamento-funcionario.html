@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GearUp - Acompanhamento de Serviço Funcionario</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+  <link rel="stylesheet" href="acompanhamento-funcionario.css" />
+</head>
+<body>
+  <div class="container">
+    <header class="header">
+      <a class="title" href="../homePage/homepage.html"><h1>GearUp</h1></a>
+      <button class="menu-button" onclick="toggleMenu()">
+        <i class="fas fa-bars"></i>
+      </button>
+      <nav class="nav-links" id="nav-links">
+        <a href="../homePage/homepage.html">Página Principal</a>
+        <a href="../Estoque-Pecas/index.html">Estoque de Peças</a>
+        <a href="../RelatorioMensal/RelatorioMensal.html">Relatorio</a>
+      </nav>
+    </header>
+  
+    <!-- Controles de navegação -->
+    <div class="nav-controls">
+      <div class="nav-container">
+        <div class="view-toggle">
+          <button id="week-view" class="active">Semana</button>
+          <button id="month-view">Mês</button>
+        </div>
+        <div class="period-display">Período</div>
+        <div class="nav-buttons">
+          <button id="today-button">Hoje</button>
+          <button id="prev-button">Anterior</button>
+          <button id="next-button">Próximo</button>
+        </div>
+      </div>
+  
+      <!-- Legenda de cores -->
+      <div class="legend">
+        
+      </div>
+
+      <!-- Calendário -->
+      <div class="calendar">
+        <!-- Cabeçalho com os dias da semana -->
+        <div class="calendar-header">
+          <div class="calendar-header-cell">dom.</div>
+          <div class="calendar-header-cell">seg.</div>
+          <div class="calendar-header-cell">ter.</div>
+          <div class="calendar-header-cell">qua.</div>
+          <div class="calendar-header-cell">qui.</div>
+          <div class="calendar-header-cell">sex.</div>
+          <div class="calendar-header-cell">sáb.</div>
+        </div>
+        <!-- Corpo do calendário será gerado dinamicamente via JS -->
+        <div id="calendar-body"></div>
+      </div>
+    </div>
+    <button id="mostrar-formulario" type="button">
+      Cadastrar Novo Agendamento
+    </button>
+
+    <!-- Seção de status dos serviços -->
+    <div class="service-status">
+      <h2>Status do Seu Serviço</h2>
+    </div>
+
+    <div id="form-modal" style="display: none;">
+      <form id="form-agendamento">
+        <h2>Cadastrar Novo Agendamento</h2>
+        <button type="button" id="fechar-formulario" class="btn-fechar">×</button>
+
+        <!-- Seus campos permanecem os mesmos -->
+        <label for="tipoServico">Tipo de Serviço:</label>
+        <select id="tipoServico" required>
+          <option value="">Selecione</option>
+          <option value="Troca de óleo">Troca de óleo</option>
+          <option value="Alinhamento">Alinhamento</option>
+          <option value="Balanceamento">Balanceamento</option>
+          <option value="Revisão">Revisão</option>
+          <option value="Freios">Freios</option>
+        </select><br>
+
+        <label for="placa">Placa do Carro:</label>
+        <input type="text" id="placa" maxlength="8" required><br>
+
+        <label for="modelo">Modelo:</label>
+        <input type="text" id="modelo" required><br>
+
+        <label for="ano">Ano:</label>
+        <input type="text" id="ano" required><br>
+
+        <label for="nomeCliente">Nome do Cliente:</label>
+        <input type="text" id="nomeCliente" required><br>
+
+        <label for="telefoneCliente">Telefone do Cliente:</label>
+        <input type="tel" id="telefoneCliente" required><br>
+
+        <label for="horario">Horário:</label>
+        <label>Horário Disponível:</label>
+        <div class="horario-grid" id="horario-grid">
+          <button type="button" class="horario-btn" data-hora="08:00">08:00</button>
+          <button type="button" class="horario-btn" data-hora="09:00">09:00</button>
+          <button type="button" class="horario-btn" data-hora="10:00">10:00</button>
+          <button type="button" class="horario-btn" data-hora="11:00">11:00</button>
+          <button type="button" class="horario-btn" data-hora="13:00">13:00</button>
+          <button type="button" class="horario-btn" data-hora="14:00">14:00</button>
+          <button type="button" class="horario-btn" data-hora="15:00">15:00</button>
+          <button type="button" class="horario-btn" data-hora="16:00">16:00</button>
+        </div>
+        <input type="hidden" id="hora" name="hora" required>
+
+        <label for="data">Data:</label>
+        <input type="date" id="data" required><br>
+
+
+
+
+        <button type="submit">Cadastrar Agendamento</button>
+      </form>
+    </div>
+  </div>
+
+  <script src="acompanhamento-funcionario.js"></script>
+</body>
+</html>

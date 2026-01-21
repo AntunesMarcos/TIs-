@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GearUp - Perfil do Usuário</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+  <link rel="stylesheet" href="perfil-usuario.css" />
+</head>
+<body>
+
+  <nav class="navbar">
+    <div class="logo">GearUp</div>
+    <ul class="nav-links">
+      <li><a href="../homePage/homepage.html">Início</a></li>
+      <li><a href="../CadastroCarros/Cadastrar-Veiculo.html">Meus Veículos</a></li>
+      <li><a href="../AcompanhamentoCliente/cliente-acompanhar.html">Acompanhe seus Agendamentos</a></li>
+      <li><a href="#" id="sair">Sair</a></li>
+    </ul>
+  </nav>
+
+  <main class="perfil-container">
+    <h2>Perfil do Usuário</h2>
+
+    <div class="perfil-card">
+      <img id="foto-perfil" src="" alt="Foto de perfil" class="avatar">
+
+      <form id="foto-form" enctype="multipart/form-data">
+        <button type="button" id="mostrar-upload" class="btn btn-secondary">
+          <i class="fas fa-camera"></i> Alterar Foto
+        </button>
+
+        <div id="upload-area" class="hidden">
+          <input type="file" id="foto" name="foto" accept="image/*" />
+          <button type="submit">Salvar Foto</button>
+        </div>
+      </form>
+
+
+      <div class="perfil-info">
+        <ul id="nome-usuario"></ul>
+        <ul id="email-usuario"></ul>
+        <ul id="celular-usuario"></ul>
+      </div>
+
+      <div class="perfil-actions">
+        <button class="btn btn-primary" id="editar-perfil"><i class="fas fa-edit"></i> Editar Perfil</button>
+        <button class="btn btn-success hidden" id="salvar-perfil"><i class="fas fa-save"></i> Salvar</button>
+      </div>
+    </div>
+  </main>
+
+  <script src="perfil-usuario.js"></script>
+</body>
+</html>

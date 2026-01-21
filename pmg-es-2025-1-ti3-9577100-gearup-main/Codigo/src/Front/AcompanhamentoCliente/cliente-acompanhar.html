@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GearUp - Acompanhamento de Serviço</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="container">
+    <header class="header">
+      <a class="title" href="../homePage/homepage.html"><h1>GearUp</h1></a>
+      <button class="menu-button" onclick="toggleMenu()">
+        <i class="fas fa-bars"></i>
+      </button>
+      <nav class="nav-links" id="nav-links">
+        <a href="../homePage/homepage.html">Página Principal</a>
+        <a href="../PerfilUsuario/PerfilUsuario.html">Página de Usuário</a>
+        <a href="../CadastroCarros/Cadastrar-Veiculo.html">Seus Carros</a>
+      </nav>
+    </header>
+
+
+    <div class="nav-controls">
+      <div class="nav-container">
+        <div class="view-toggle">
+          <button id="day-view"></button>
+          <button id="week-view"></button>
+          <button id="month-view"class="active">Mês</button>
+        </div>
+        <div class="period-display"></div>
+        <div class="nav-buttons">
+          <button id="today-button"></button>
+          <button id="prev-button">Anterior</button>
+          <button id="next-button">Próximo</button>
+        </div>
+      </div>
+
+      <div class="legend">
+        <div class="legend-item">
+          <div class="legend-color legend-color-yellow"></div>
+          <span>Seu agendamento pendente</span>
+        </div>
+        <div class="legend-item">
+          <div class="legend-color legend-color-green"></div>
+          <span>Seu agendamento em andamento</span>
+        </div>
+        <div class="legend-item">
+          <div class="legend-color legend-color-gray"></div>
+          <span>Horário ocupado</span>
+        </div>
+      </div>
+
+      <div class="calendar-wrapper">
+      <div class="calendar">
+        <div class="calendar-header">
+          <div class="calendar-header-cell">dom.</div>
+          <div class="calendar-header-cell">seg.</div>
+          <div class="calendar-header-cell">ter.</div>
+          <div class="calendar-header-cell">qua.</div>
+          <div class="calendar-header-cell">qui.</div>
+          <div class="calendar-header-cell">sex.</div>
+          <div class="calendar-header-cell">sáb.</div>
+        </div>
+
+        <div class="calendar-row">
+          <div class="day-cell"></div> <div class="day-cell"></div> <div class="day-cell"></div>
+          <div class="day-cell"></div> <div class="day-cell"></div> <div class="day-cell"></div> <div class="day-cell"></div>
+        </div>
+        <div class="calendar-row">
+          <div class="day-cell"></div> <div class="day-cell"></div> <div class="day-cell"></div>
+          <div class="day-cell"></div> <div class="day-cell"></div> <div class="day-cell"></div> <div class="day-cell"></div>
+        </div>
+        <div class="calendar-row">
+          <div class="day-cell"></div> <div class="day-cell"></div> <div class="day-cell"></div>
+          <div class="day-cell"></div> <div class="day-cell"></div> <div class="day-cell"></div> <div class="day-cell"></div>
+        </div>
+        <div class="calendar-row">
+          <div class="day-cell"></div> <div class="day-cell"></div> <div class="day-cell"></div>
+          <div class="day-cell"></div> <div class="day-cell"></div> <div class="day-cell"></div> <div class="day-cell"></div>
+        </div>
+        <div class="calendar-row">
+          <div class="day-cell"></div> <div class="day-cell"></div> <div class="day-cell"></div>
+          <div class="day-cell"></div> <div class="day-cell"></div> <div class="day-cell"></div> <div class="day-cell"></div>
+        </div>
+        <div class="calendar-row">
+          <div class="day-cell"></div> <div class="day-cell"></div> <div class="day-cell"></div>
+          <div class="day-cell"></div> <div class="day-cell"></div> <div class="day-cell"></div> <div class="day-cell"></div>
+        </div>
+      </div>
+      </div>
+    </div>
+
+    <button class="action-button" id="schedule-button">Agendar Novo Serviço</button>
+
+    <div class="service-status">
+      <h2>Status do Seu Serviço</h2>
+    </div>
+  </div> <!-- fim dessa merda de container -->
+
+  <div class="modal-overlay" id="schedule-modal">
+    <div class="modal">
+      <div class="modal-header">
+        <h2 class="modal-title">Agendar Novo Serviço</h2>
+        <button class="modal-close" id="close-modal">
+          <i class="fas fa-times"></i>
+        </button>
+      </div>
+      <div class="modal-body">
+        <div class="success-message" id="success-message">
+          <i class="fas fa-check-circle"></i> Seu agendamento foi realizado com sucesso!
+        </div>
+
+        <form id="schedule-form">
+          <div class="form-group">
+            <label class="form-label" for="service-type">Tipo de Serviço</label>
+            <select class="form-select" id="service-type" required>
+              <option value="">Selecione um serviço</option>
+              <option value="Troca de Óleo">Troca de Óleo</option>
+              <option value="Revisão Completa">Revisão Completa</option>
+              <option value="Alinhamento e Balanceamento">Alinhamento e Balanceamento</option>
+              <option value="Manutenção de Freios">Manutenção de Freios</option>
+              <option value="Suspensão">Suspensão</option>
+              <option value="Sistema Elétrico">Sistema Elétrico</option>
+              <option value="Ar Condicionado">Ar Condicionado</option>
+              <option value="Outro">Outro</option>
+            </select>
+          </div>
+
+          <div class="form-row">
+            <div class="form-col">
+              <div class="form-group">
+                <label class="form-label" for="schedule-date">Data</label>
+                <input type="date" class="form-control" id="schedule-date" required />
+              </div>
+            </div>
+            <div class="form-col">
+              <div class="form-group">
+                <label class="form-label">Horário Disponível</label>
+                <div class="time-slots">
+                  <div class="time-slot" data-time="08:00">08:00</div>
+                  <div class="time-slot" data-time="09:00">09:00</div>
+                  <div class="time-slot" data-time="10:00">10:00</div>
+                  <div class="time-slot" data-time="11:00">11:00</div>
+                  <div class="time-slot" data-time="13:00">13:00</div>
+                  <div class="time-slot" data-time="14:00">14:00</div>
+                  <div class="time-slot" data-time="15:00">15:00</div>
+                  <div class="time-slot" data-time="16:00">16:00</div>
+                </div>
+                <input type="hidden" id="selected-time" required />
+              </div>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="car-selection">Selecione um Carro</label>
+            <select class="form-select" id="car-selection" required>
+              <option value="">Selecione um carro</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="comments">Observações (opcional)</label>
+            <textarea class="form-control" id="comments" rows="3" placeholder="Descreva detalhes adicionais sobre o serviço ou seu veículo"></textarea>
+          </div>
+        </form>
+      </div>
+
+      <div class="modal-footer">
+        <button class="btn btn-secondary" id="cancel-button">Cancelar</button>
+        <button class="btn btn-primary" id="confirm-button">Confirmar Agendamento</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+  <script>
+    function toggleMenu() {
+      const nav = document.getElementById("nav-links");
+      nav.classList.toggle("show");
+    }
+  </script>
+
+</body>
+</html>

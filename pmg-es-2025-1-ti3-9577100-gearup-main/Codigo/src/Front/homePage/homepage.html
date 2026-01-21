@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GearUp - Página Inicial</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+  <link rel="stylesheet" href="homepage.css" />
+</head>
+<body>
+  <header class="top-header">
+    <div class="header-content">
+      <img src="../assets/img/Logo.png" alt="Logo GearUp" class="logo-header" id="mobile-logo">
+
+      <button class="hamburger" id="hamburger">
+        <i class="fas fa-bars"></i>
+      </button>
+
+      <nav class="nav-links" id="nav-links">
+        <a href="#"><i class="fas fa-home"></i></a>
+        <a href="#" id="user-link" title="Perfil"><i class="fas fa-user-circle"></i></a>
+        <a href="#" onclick="logout()" title="Sair" id="logout-link"><i class="fas fa-sign-out-alt"></i></a>
+        <a href="https://wa.me/" title="WhatsApp" target="_blank">
+          <img src="../assets/img/wppicon.png" alt="WhatsApp" style="width: 24px; height: 24px;" />
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <div id="popup-alert" class="popup hidden">
+    <div class="popup-content">
+      <p>Você possui agendamentos marcados para os próximos dias!</p>
+      <div class="popup-buttons">
+        <button onclick="fecharPopup()">OK</button>
+        <button onclick="irParaAvisos()">Detalhes</button>
+      </div>
+    </div>
+  </div>
+
+
+  <main class="home-content">
+    <section class="intro">
+      <h2>Bem-vindo à GearUp!</h2>
+      <p>Apenas o melhor para o seu veículo.</p>
+    </section>
+
+    <section class="card-container">
+      <div class="card" id="btn-veiculos">
+        <i class="fas fa-car card-icon"></i>
+        <p>Meus Veículos</p>
+      </div>
+      <div class="card" id="btn-agendar">
+        <i class="fas fa-calendar-check card-icon"></i>
+        <p>Agendar Serviços</p>
+      </div>
+    </section>
+
+    <section class="servicos">
+      <h2 class="titulo-servico">Serviços Disponíveis</h2>
+      <p class="descricao-servico">
+        Conheça os principais serviços que oferecemos para o seu veículo, com qualidade e equipe especializada.
+      </p>
+      <div class="cards-servicos">
+        <div class="servico-item">
+          <i class="fas fa-cogs"></i>
+          <h3>Mecânica em Geral</h3>
+          <p>Todos os serviços necessários para a manutenção completa do seu carro.</p>
+        </div>
+        <div class="servico-item">
+          <i class="fas fa-snowflake"></i>
+          <h3>Ar Condicionado</h3>
+          <p>Reparo no sistema de ventilação e refrigeração automotiva.</p>
+        </div>
+        <div class="servico-item">
+          <i class="fas fa-sliders-h"></i>
+          <h3>Alinhamento</h3>
+          <p>Alinhamento, balanceamento e cambagem para seu veículo.</p>
+        </div>
+        <div class="servico-item">
+          <i class="fas fa-gas-pump"></i>
+          <h3>Injeção Eletrônica</h3>
+          <p>Manutenção e diagnóstico do sistema de alimentação de combustível.</p>
+        </div>
+        <div class="servico-item">
+          <i class="fas fa-bolt"></i>
+          <h3>Auto Elétrico</h3>
+          <p>Revisão e manutenção de sistemas elétricos e bateria.</p>
+        </div>
+        <div class="servico-item">
+          <i class="fas fa-exchange-alt"></i>
+          <h3>Câmbio</h3>
+          <p>Manutenção preventiva e corretiva de câmbio manual ou automático.</p>
+        </div>
+        <div class="servico-item">
+          <i class="fas fa-dot-circle"></i>
+          <h3>Freios</h3>
+          <p>Troca de pastilhas, discos e revisão completa do sistema de freio.</p>
+        </div>
+        <div class="servico-item">
+          <i class="fas fa-compress-arrows-alt"></i>
+          <h3>Suspensão</h3>
+          <p>Diagnóstico e manutenção dos componentes da suspensão.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Adicionar api do googlemaps para localização da ofiina-->
+  <script src="homepage.js"></script>
+</body>
+</html>
+
